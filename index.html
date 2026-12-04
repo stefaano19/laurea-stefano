@@ -278,9 +278,47 @@
         }
 
         .event-grid {
+            position: relative;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 24px;
+            margin: 0;
+            padding: 44px 0 0;
+            list-style: none;
+        }
+
+        .event-grid::before {
+            position: absolute;
+            top: 18px;
+            right: 25%;
+            left: 25%;
+            height: 1px;
+            background: var(--line);
+            content: "";
+        }
+
+        .event-step {
+            position: relative;
+            min-width: 0;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            z-index: 1;
+            top: -44px;
+            left: 50%;
+            display: grid;
+            width: 36px;
+            height: 36px;
+            place-items: center;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            background: var(--paper-light);
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transform: translateX(-50%);
         }
 
         .event-card {
@@ -539,6 +577,22 @@
             .event-grid {
                 grid-template-columns: 1fr;
                 gap: 18px;
+                padding: 0 0 0 48px;
+            }
+
+            .event-grid::before {
+                top: 18px;
+                right: auto;
+                bottom: 18px;
+                left: 18px;
+                width: 1px;
+                height: auto;
+            }
+
+            .timeline-marker {
+                top: 18px;
+                left: -48px;
+                transform: none;
             }
 
             .event-image,
@@ -654,47 +708,53 @@
             <section class="events" id="momenti" aria-labelledby="events-title">
                 <div class="section-heading">
                     <p class="eyebrow">Ci vediamo il 15 dicembre</p>
-                    <h2 id="events-title">Due momenti da condividere</h2>
+                    <h2 id="events-title">Le tappe della giornata</h2>
                     <p>La proclamazione all’Università della Calabria e, più tardi, i festeggiamenti alla Lanterna Rossa.</p>
                 </div>
 
-                <div class="event-grid">
-                    <article class="event-card">
-                        <img class="event-image" src="assets/aula-magna-optimized.jpg" alt="Veduta dell’Aula Magna dell’Università della Calabria" width="1800" height="810" loading="lazy">
-                        <div class="event-content">
-                            <p class="event-label">Primo momento</p>
-                            <h3>La proclamazione</h3>
-                            <time class="event-time" datetime="2026-12-15T14:30:00+01:00"><strong>14:30</strong> Martedì 15 dicembre</time>
-                            <p class="event-place">Università della Calabria — Aula Magna<br>Via Pietro Bucci, Arcavacata di Rende (CS)</p>
-                            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Universita+della+Calabria+Aula+Magna+Rende" target="_blank" rel="noopener noreferrer">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
-                                    <circle cx="12" cy="10" r="2.5"></circle>
-                                </svg>
-                                Indicazioni per l’Aula Magna
-                            </a>
-                        </div>
-                    </article>
+                <ol class="event-grid" aria-label="Tappe della giornata">
+                    <li class="event-step">
+                        <span class="timeline-marker" aria-hidden="true">01</span>
+                        <article class="event-card">
+                            <img class="event-image" src="assets/aula-magna-optimized.jpg" alt="Veduta dell’Aula Magna dell’Università della Calabria" width="1800" height="810" loading="lazy">
+                            <div class="event-content">
+                                <p class="event-label">Prima tappa</p>
+                                <h3>La proclamazione</h3>
+                                <time class="event-time" datetime="2026-12-15T14:30:00+01:00"><strong>14:30</strong> Martedì 15 dicembre</time>
+                                <p class="event-place">Università della Calabria — Aula Magna<br>Via Pietro Bucci, Arcavacata di Rende (CS)</p>
+                                <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Universita+della+Calabria+Aula+Magna+Rende" target="_blank" rel="noopener noreferrer">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                                        <circle cx="12" cy="10" r="2.5"></circle>
+                                    </svg>
+                                    Indicazioni per l’Aula Magna
+                                </a>
+                            </div>
+                        </article>
+                    </li>
 
-                    <article class="event-card">
-                        <div class="restaurant-image">
-                            <img src="assets/logo-lanterna-rossa.png" alt="Logo della pizzeria e ristorante Lanterna Rossa" width="447" height="447" loading="lazy">
-                        </div>
-                        <div class="event-content">
-                            <p class="event-label">Più tardi</p>
-                            <h3>I festeggiamenti</h3>
-                            <time class="event-time" datetime="2026-12-15T21:00:00+01:00"><strong>21:00</strong> Martedì 15 dicembre</time>
-                            <p class="event-place">Lanterna Rossa</p>
-                            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Lanterna+Rossa+Rende+Cosenza" target="_blank" rel="noopener noreferrer">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
-                                    <circle cx="12" cy="10" r="2.5"></circle>
-                                </svg>
-                                Indicazioni per Lanterna Rossa
-                            </a>
-                        </div>
-                    </article>
-                </div>
+                    <li class="event-step">
+                        <span class="timeline-marker" aria-hidden="true">02</span>
+                        <article class="event-card">
+                            <div class="restaurant-image">
+                                <img src="assets/logo-lanterna-rossa.png" alt="Logo della pizzeria e ristorante Lanterna Rossa" width="447" height="447" loading="lazy">
+                            </div>
+                            <div class="event-content">
+                                <p class="event-label">Seconda tappa</p>
+                                <h3>I festeggiamenti</h3>
+                                <time class="event-time" datetime="2026-12-15T21:00:00+01:00"><strong>Dalle 21:00</strong> Martedì 15 dicembre</time>
+                                <p class="event-place">Lanterna Rossa</p>
+                                <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Lanterna+Rossa+Rende+Cosenza" target="_blank" rel="noopener noreferrer">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                                        <circle cx="12" cy="10" r="2.5"></circle>
+                                    </svg>
+                                    Indicazioni per Lanterna Rossa
+                                </a>
+                            </div>
+                        </article>
+                    </li>
+                </ol>
             </section>
 
             <section class="closing" aria-labelledby="rsvp-title">
