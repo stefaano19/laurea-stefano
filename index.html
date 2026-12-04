@@ -744,6 +744,9 @@
                         </svg>
                         <span>Specializzazione in Intelligenza Artificiale &amp; Machine Learning</span>
                     </div>
+                    <p style="margin-top: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep);">
+                        Martedì 15 Dicembre 2026
+                    </p>
                 </div>
 
                 <div class="anim-3" style="padding-top: 4px;">
@@ -767,7 +770,7 @@
                     <div class="event-card anim-2">
                         <div class="info-block">
                             <p class="info-kicker">Quando</p>
-                            <p class="info-main">Martedì 15 Dicembre</p>
+                            <p class="info-main">Martedì 15 Dicembre 2026</p>
                             <p class="info-time">Ore 14:30</p>
                         </div>
 
@@ -790,9 +793,9 @@
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9E7816" stroke-width="2.2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
                                 </svg>
-                                <span>Salva nel Calendario (.ics)</span>
+                                <span>Salva Proclamazione (.ics)</span>
                             </button>
-                            <p id="ics-feedback-1" class="feedback-ok">✓ File .ics scaricato! Aprirlo per aggiungerlo al calendario.</p>
+                            <p id="ics-feedback-1" class="feedback-ok">✓ Proclamazione scaricata! Apri il file .ics per salvarla.</p>
                         </div>
                     </div>
                 </div>
@@ -818,7 +821,7 @@
                     <div class="event-card anim-2">
                         <div class="info-block">
                             <p class="info-kicker">Quando</p>
-                            <p class="info-main">Martedì 15 Dicembre</p>
+                            <p class="info-main">Martedì 15 Dicembre 2026</p>
                             <p class="info-time">Dalle ore 21:00</p>
                         </div>
 
@@ -840,9 +843,9 @@
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9E7816" stroke-width="2.2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
                                 </svg>
-                                <span>Salva Festa nel Calendario (.ics)</span>
+                                <span>Salva Festa (.ics)</span>
                             </button>
-                            <p id="ics-feedback-2" class="feedback-ok">✓ Festa salvata! File .ics scaricato.</p>
+                            <p id="ics-feedback-2" class="feedback-ok">✓ Festa scaricata! Apri il file .ics per salvarla.</p>
                         </div>
                     </div>
                 </div>
@@ -886,15 +889,23 @@
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
                                 </svg>
-                                <span>Conferma su WhatsApp</span>
+                                <span>Ci sarò! Conferma su WhatsApp</span>
                             </button>
 
                             <button type="button" onclick="event.stopPropagation(); sendWhatsAppReply(false)" class="btn btn-outline">
                                 <span>Purtroppo non riesco</span>
                             </button>
+
+                            <button type="button" onclick="event.stopPropagation(); downloadCalendarICS('entrambi')" class="btn btn-outline" style="border-color: var(--gold-border); color: var(--gold-deep);">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                                </svg>
+                                <span>Salva entrambi nel Calendario (.ics)</span>
+                            </button>
                         </div>
 
                         <p id="wa-feedback-msg" class="feedback-ok">✓ Apertura di WhatsApp con il messaggio pronto...</p>
+                        <p id="ics-feedback-both" class="feedback-ok">✓ Entrambi gli appuntamenti scaricati nel file .ics!</p>
                     </div>
                 </div>
             </section>
@@ -1042,18 +1053,20 @@
 
             // Emoji costruite tramite codePoint Unicode per evitare corruzione caratteri su GitHub/WhatsApp
             const gradCap = String.fromCodePoint(0x1F393);
-            const sparkles = String.fromCodePoint(0x2728);
+            const toast = String.fromCodePoint(0x1F942);
+            const peopleIcon = String.fromCodePoint(0x1F465);
+            const calIcon = String.fromCodePoint(0x1F4C5);
 
             let message = '';
             if (isAttending) {
-                message = 'Ciao Stefano! ' + gradCap + ' Confermo con piacere la mia presenza alla tua Laurea Magistrale martedì 15 Dicembre! ' + sparkles;
-                message += '\nPartecipanti: ' + selectedPeople;
+                message = 'Ciao Stefano! ' + gradCap + ' Confermo con piacere la mia presenza alla tua Laurea Magistrale ' + calIcon + ' martedì 15 Dicembre 2026! ' + toast;
+                message += '\n' + peopleIcon + ' Partecipanti: ' + selectedPeople;
                 if (guestName) {
                     message += '\n— ' + guestName;
                 }
                 triggerCelebrationParticles();
             } else {
-                message = 'Ciao Stefano! Purtroppo martedì 15 Dicembre non riuscirò a essere presente, ma ti faccio tantissimi auguri per la tua Laurea Magistrale! ' + gradCap;
+                message = 'Ciao Stefano! Purtroppo martedì 15 Dicembre 2026 non riuscirò a essere presente, ma ti faccio tantissimi auguri per la tua Laurea Magistrale! ' + gradCap;
                 if (guestName) {
                     message += '\n— ' + guestName;
                 }
@@ -1068,34 +1081,47 @@
         }
 
         function downloadCalendarICS(type) {
+            const dtStamp = '20261204T170000Z';
+            const proclamazioneEvent = [
+                'BEGIN:VEVENT',
+                'UID:laurea-stefano-proclamazione-20261215@stefaano19.github.io',
+                'DTSTAMP:' + dtStamp,
+                'DTSTART;TZID=Europe/Rome:20261215T143000',
+                'DTEND;TZID=Europe/Rome:20261215T163000',
+                'SUMMARY:Laurea Magistrale Stefano Brusco - Proclamazione',
+                'DESCRIPTION:Proclamazione di Laurea Magistrale in Ingegneria Informatica (Specializzazione AI & Machine Learning) di Stefano Brusco - Martedì 15 Dicembre 2026 alle 14:30. Link Maps: https://maps.app.goo.gl/bTdYoFhT9MUQuetW7',
+                'LOCATION:Università della Calabria - Aula Magna\\, Via Pietro Bucci\\, Arcavacata di Rende (CS)',
+                'END:VEVENT'
+            ];
+
+            const festaEvent = [
+                'BEGIN:VEVENT',
+                'UID:laurea-stefano-festa-20261215@stefaano19.github.io',
+                'DTSTAMP:' + dtStamp,
+                'DTSTART;TZID=Europe/Rome:20261215T210000',
+                'DTEND;TZID=Europe/Rome:20261216T010000',
+                'SUMMARY:Festa di Laurea Stefano Brusco - Lanterna Rossa',
+                'DESCRIPTION:Festeggiamenti per la Laurea Magistrale di Stefano Brusco - Martedì 15 Dicembre 2026 dalle ore 21:00. Link Maps: https://share.google/hSCOWSo6hGWgBSyw2',
+                'LOCATION:Lanterna Rossa',
+                'END:VEVENT'
+            ];
+
             let eventBlock = [];
             let filename = '';
             let feedbackId = '';
 
             if (type === 'proclamazione') {
-                eventBlock = [
-                    'BEGIN:VEVENT',
-                    'DTSTART:20261215T143000',
-                    'DTEND:20261215T163000',
-                    'SUMMARY:Proclamazione Laurea Stefano Brusco - Ing. Informatica (AI & ML)',
-                    'DESCRIPTION:Proclamazione di Laurea Magistrale in Ingegneria Informatica presso Università della Calabria - Aula Magna. Mappa: https://maps.app.goo.gl/bTdYoFhT9MUQuetW7',
-                    'LOCATION:Università della Calabria - Aula Magna',
-                    'END:VEVENT'
-                ];
-                filename = 'Proclamazione_Laurea_Stefano_15_Dicembre.ics';
+                eventBlock = proclamazioneEvent;
+                filename = 'Proclamazione_Laurea_Stefano_15_Dicembre_2026.ics';
                 feedbackId = 'ics-feedback-1';
-            } else {
-                eventBlock = [
-                    'BEGIN:VEVENT',
-                    'DTSTART:20261215T210000',
-                    'DTEND:20261215T235900',
-                    'SUMMARY:Festa di Laurea Stefano Brusco - Lanterna Rossa',
-                    'DESCRIPTION:Festeggiamenti per la Laurea Magistrale di Stefano Brusco presso Lanterna Rossa. Mappa: https://share.google/hSCOWSo6hGWgBSyw2',
-                    'LOCATION:Lanterna Rossa',
-                    'END:VEVENT'
-                ];
-                filename = 'Festa_Laurea_Stefano_15_Dicembre.ics';
+            } else if (type === 'festa') {
+                eventBlock = festaEvent;
+                filename = 'Festa_Laurea_Stefano_15_Dicembre_2026.ics';
                 feedbackId = 'ics-feedback-2';
+            } else {
+                eventBlock = [...proclamazioneEvent, ...festaEvent];
+                filename = 'Invito_Completo_Laurea_Stefano_15_Dicembre_2026.ics';
+                feedbackId = 'ics-feedback-both';
             }
 
             const icsContent = [
@@ -1103,6 +1129,7 @@
                 'VERSION:2.0',
                 'PRODID:-//Invito Laurea - Stefano Brusco//IT',
                 'CALSCALE:GREGORIAN',
+                'METHOD:PUBLISH',
                 ...eventBlock,
                 'END:VCALENDAR'
             ].join('\r\n');
