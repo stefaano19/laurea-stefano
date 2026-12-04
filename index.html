@@ -4,27 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Invito di Laurea — Stefano Brusco</title>
+    <!-- Font editoriali opzionali con fallback di sistema immediati -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* =========================================================
-           RESET & VARIABILI DI DESIGN (100% AUTONOMO, ZERO CDN)
+           PALETTE ELEGANTE + DETTAGLI AI SOTTILI (100% AUTONOMO)
            ========================================================= */
         :root {
             --bg-outer: #EFECE6;
-            --ivory-top: #FAF8F3;
-            --sage-bottom: #DDE5DD;
-            --sage-mist: #E9EFE9;
-            --sage-forest: #1E2D24;
-            --sage-deep: #344B3D;
-            --burgundy: #7A1C24;
-            --burgundy-dark: #5C1219;
-            --gold: #C5A059;
-            --gold-soft: #E5CFA2;
-            --whatsapp: #25D366;
-            --whatsapp-dark: #1DB954;
-            --white: #FFFFFF;
-            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --font-serif: "Didot", "Bodoni MT", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-            --font-script: "Snell Roundhand", "Brush Script MT", "Apple Chancery", "Palatino Linotype", Georgia, cursive;
+            --bg-ivory: #FAF8F5;
+            --bg-card: rgba(255, 255, 255, 0.90);
+            --forest: #162B22;
+            --forest-soft: #2C463B;
+            --sage: #8BA396;
+            --sage-light: #E8EFEA;
+            --sage-border: rgba(139, 163, 150, 0.35);
+            --gold: #C59B27;
+            --gold-deep: #9E7816;
+            --gold-soft: rgba(197, 155, 39, 0.12);
+            --gold-border: rgba(197, 155, 39, 0.38);
+            --bordeaux: #8B2635;
+            --whatsapp: #1F8A5B;
+            --text-muted: #5C6F66;
+            --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+            --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         * {
@@ -38,7 +43,10 @@
             width: 100%;
             height: 100%;
             background-color: var(--bg-outer);
-            color: var(--sage-forest);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(197, 155, 39, 0.10), transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(139, 163, 150, 0.18), transparent 45%);
+            color: var(--forest);
             font-family: var(--font-sans);
             overflow: hidden;
             display: flex;
@@ -47,37 +55,37 @@
         }
 
         /* =========================================================
-           CONTENITORE PRINCIPALE MOBILE-FIRST (STILE INVITO)
+           CONTENITORE CARD PRINCIPALE
            ========================================================= */
         #story-container {
             position: relative;
             width: 100%;
-            max-width: 430px;
+            max-width: 440px;
             height: 100dvh;
             max-height: 860px;
-            background: linear-gradient(180deg, var(--ivory-top) 0%, var(--ivory-top) 52%, var(--sage-bottom) 52.3%, var(--sage-bottom) 100%);
+            background: linear-gradient(175deg, #FCFBF9 0%, #FAF8F5 55%, #EFF4F0 100%);
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 24px 60px rgba(30, 45, 36, 0.16);
+            box-shadow:
+                0 24px 60px rgba(22, 43, 34, 0.12),
+                0 0 0 1px rgba(139, 163, 150, 0.28);
             user-select: none;
         }
 
         @media (min-width: 480px) {
             #story-container {
                 height: 92dvh;
-                border-radius: 30px;
-                border: 1px solid rgba(52, 75, 61, 0.14);
+                border-radius: 28px;
             }
         }
 
-        /* Canvas Rete Neurale (Sfondo superiore) & Coriandoli */
+        /* Canvas Rete Neurale Sottile & Coriandoli */
         #neural-bg-canvas {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
-            height: 52%;
+            height: 100%;
             pointer-events: none;
             z-index: 1;
         }
@@ -92,12 +100,12 @@
         }
 
         /* =========================================================
-           BARRA DI AVANZAMENTO & HEADER
+           BARRA DI AVANZAMENTO STORY (4 STEP)
            ========================================================= */
         .story-header {
             position: relative;
             z-index: 20;
-            padding: 14px 18px 8px;
+            padding: 14px 20px 8px;
         }
 
         .progress-grid {
@@ -108,16 +116,16 @@
         }
 
         .progress-track {
-            height: 4px;
+            height: 3.5px;
             border-radius: 999px;
-            background: rgba(52, 75, 61, 0.16);
+            background: rgba(22, 43, 34, 0.12);
             overflow: hidden;
         }
 
         .progress-fill {
             height: 100%;
             width: 0%;
-            background: var(--burgundy);
+            background: linear-gradient(90deg, var(--sage), var(--gold));
             border-radius: 999px;
             transition: width 0.35s ease;
         }
@@ -126,37 +134,37 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 10.5px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--sage-deep);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
         }
 
         .header-brand {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
         }
 
-        .pulse-dot {
-            width: 7px;
-            height: 7px;
+        .gold-dot {
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
             background: var(--gold);
-            animation: pulseGlow 2s infinite ease-in-out;
         }
 
         .step-badge {
-            padding: 3px 9px;
+            padding: 2px 9px;
             border-radius: 999px;
-            background: rgba(221, 229, 221, 0.9);
-            color: var(--sage-forest);
-            font-weight: 800;
+            background: var(--sage-light);
+            border: 1px solid var(--sage-border);
+            color: var(--forest);
+            font-weight: 700;
+            font-size: 10.5px;
         }
 
         /* =========================================================
-           AREA STEP GRADUALI
+           VIEWPORT & TRANSIZIONI GRADUALI
            ========================================================= */
         .steps-viewport {
             position: relative;
@@ -177,7 +185,7 @@
             text-align: center;
             opacity: 0;
             visibility: hidden;
-            transform: translateX(28px) scale(0.985);
+            transform: translateX(26px);
             transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
                         transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
                         visibility 0.42s;
@@ -185,110 +193,113 @@
         }
 
         .story-step.prev {
-            transform: translateX(-28px) scale(0.985);
+            transform: translateX(-26px);
         }
 
         .story-step.active {
             opacity: 1;
             visibility: visible;
-            transform: translateX(0) scale(1);
+            transform: translateX(0);
         }
 
-        /* Animazione a cascata degli elementi interni */
         .story-step.active .anim-1 {
-            animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+            animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
         }
         .story-step.active .anim-2 {
-            animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+            animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
         }
         .story-step.active .anim-3 {
-            animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+            animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
         }
 
         /* =========================================================
-           STEP 1: CORONA CYBER-BOTANICA & TITOLO AD ALTO CONTRASTO
+           STEP 1: COPERTINA ELEGANTE CON DETTAGLI ALLORO & CIRCUITI
            ========================================================= */
+        .invite-kicker {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold-deep);
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-border);
+        }
+
         .wreath-wrapper {
             position: relative;
-            width: 100%;
-            max-width: 265px;
-            margin: 0 auto;
+            width: 184px;
+            height: 184px;
+            margin: 2px auto;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .wreath-svg {
-            width: 255px;
-            height: 225px;
+            width: 184px;
+            height: 184px;
             display: block;
             overflow: visible;
         }
 
-        .leaf-sway-left {
-            transform-origin: 130px 185px;
-            animation: swayLeft 5.5s ease-in-out infinite;
-        }
-
-        .leaf-sway-right {
-            transform-origin: 130px 185px;
-            animation: swayRight 5.5s ease-in-out infinite;
-        }
-
         .cap-float {
-            animation: floatCap 4s ease-in-out infinite;
+            animation: floatCap 4.2s ease-in-out infinite;
         }
 
-        .node-pulse {
-            animation: pulseGlow 2.4s ease-in-out infinite;
+        .synapse-glow {
+            animation: softPulse 2.8s ease-in-out infinite;
         }
 
-        .title-card-box {
+        .hero-card {
             width: 100%;
-            background: rgba(255, 255, 255, 0.94);
-            border: 1px solid rgba(52, 75, 61, 0.14);
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--sage-border);
             border-radius: 24px;
-            padding: 16px 16px 18px;
-            box-shadow: 0 10px 28px rgba(30, 45, 36, 0.08);
-            margin-top: -6px;
+            padding: 18px 16px 20px;
+            box-shadow: 0 12px 32px rgba(22, 43, 34, 0.06);
         }
 
         .graduate-name {
-            font-family: var(--font-script);
-            font-size: 52px;
+            font-family: var(--font-serif);
+            font-size: 40px;
             line-height: 1.05;
-            font-weight: 400;
-            color: var(--burgundy);
-            margin-bottom: 6px;
+            font-weight: 700;
+            color: var(--forest);
+            margin-bottom: 8px;
         }
 
         .degree-title {
-            font-family: var(--font-sans);
-            font-size: 13.5px;
-            line-height: 1.4;
-            font-weight: 800;
+            font-size: 13px;
+            line-height: 1.45;
+            font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--sage-forest);
-            margin-bottom: 10px;
+            color: var(--forest);
+            margin-bottom: 12px;
         }
 
-        .ai-badge {
+        .ai-spec-pill {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
+            justify-content: center;
+            gap: 7px;
+            padding: 7px 14px;
             border-radius: 999px;
-            background: linear-gradient(135deg, rgba(197, 160, 89, 0.18), rgba(122, 28, 36, 0.09));
-            border: 1px solid rgba(197, 160, 89, 0.48);
-            color: var(--sage-forest);
+            background: linear-gradient(135deg, #F5F8F6 0%, #FBF6E9 100%);
+            border: 1px solid var(--gold-border);
+            color: var(--forest-soft);
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 600;
             line-height: 1.3;
         }
 
         /* =========================================================
-           STEP 2, 3, 4: SCHEDE EVENTO & PULSANTI
+           STEP 2, 3, 4: SCHEDE EVENTO & CONFERMA
            ========================================================= */
         .step-center-stack {
             margin: auto 0;
@@ -298,54 +309,49 @@
             gap: 14px;
         }
 
-        .pill-label {
+        .step-eyebrow {
             display: inline-block;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: rgba(122, 28, 36, 0.1);
-            color: var(--burgundy);
             font-size: 10.5px;
-            font-weight: 800;
-            letter-spacing: 0.14em;
+            font-weight: 700;
+            letter-spacing: 0.15em;
             text-transform: uppercase;
+            color: var(--gold-deep);
             margin-bottom: 4px;
         }
 
-        .pill-label.sage {
-            background: rgba(52, 75, 61, 0.12);
-            color: var(--sage-forest);
-        }
-
         .section-heading {
-            font-family: var(--font-script);
-            font-size: 44px;
-            line-height: 1.1;
-            color: var(--burgundy);
-            font-weight: 400;
+            font-family: var(--font-serif);
+            font-size: 33px;
+            line-height: 1.12;
+            font-weight: 700;
+            color: var(--forest);
         }
 
         .section-subtitle {
             font-size: 13.5px;
-            color: var(--sage-deep);
-            font-weight: 600;
-            margin-top: 2px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 4px;
+            line-height: 1.45;
         }
 
-        .info-card {
+        .event-card {
             width: 100%;
-            background: rgba(255, 255, 255, 0.96);
-            border: 1px solid rgba(52, 75, 61, 0.15);
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--sage-border);
             border-radius: 24px;
-            padding: 18px;
-            box-shadow: 0 10px 26px rgba(30, 45, 36, 0.07);
+            padding: 20px 18px;
+            box-shadow: 0 12px 32px rgba(22, 43, 34, 0.06);
             display: flex;
             flex-direction: column;
             gap: 14px;
         }
 
         .info-block {
-            padding-bottom: 12px;
-            border-bottom: 1px solid rgba(52, 75, 61, 0.1);
+            padding-bottom: 13px;
+            border-bottom: 1px solid rgba(139, 163, 150, 0.24);
         }
 
         .info-block.no-border {
@@ -354,55 +360,54 @@
         }
 
         .info-kicker {
-            font-size: 10.5px;
-            font-weight: 800;
+            font-size: 10px;
+            font-weight: 700;
             letter-spacing: 0.15em;
             text-transform: uppercase;
-            color: #9E7B36;
+            color: var(--gold-deep);
             margin-bottom: 4px;
         }
 
         .info-main {
-            font-family: var(--font-serif);
-            font-size: 23px;
+            font-size: 21px;
             font-weight: 700;
-            color: var(--sage-forest);
+            color: var(--forest);
             line-height: 1.25;
         }
 
         .info-time {
-            font-size: 17px;
-            font-weight: 800;
-            color: var(--burgundy);
-            margin-top: 2px;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--bordeaux);
+            margin-top: 3px;
         }
 
         .info-place {
-            font-size: 17px;
-            font-weight: 800;
-            color: var(--sage-forest);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--forest);
             line-height: 1.3;
         }
 
         .info-subplace {
             font-size: 14px;
-            font-weight: 700;
-            color: var(--sage-deep);
+            font-weight: 600;
+            color: var(--forest-soft);
             margin-top: 2px;
         }
 
-        /* Pulsanti */
+        /* Pulsanti Interattivi */
         .btn-group {
             display: flex;
             flex-direction: column;
-            gap: 9px;
+            gap: 10px;
             margin-top: 2px;
         }
 
         .btn {
             width: 100%;
             padding: 13px 16px;
-            border-radius: 16px;
+            border-radius: 15px;
             font-family: var(--font-sans);
             font-size: 13.5px;
             font-weight: 700;
@@ -413,44 +418,37 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
         }
 
         .btn:active {
             transform: scale(0.98);
         }
 
-        .btn-forest {
-            background: var(--sage-forest);
-            color: var(--ivory-top);
-            box-shadow: 0 6px 16px rgba(30, 45, 36, 0.18);
-        }
-
-        .btn-burgundy {
-            background: var(--burgundy);
-            color: var(--white);
-            box-shadow: 0 6px 16px rgba(122, 28, 36, 0.22);
+        .btn-primary {
+            background: var(--forest);
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(22, 43, 34, 0.18);
         }
 
         .btn-whatsapp {
             background: var(--whatsapp);
-            color: var(--white);
-            font-weight: 800;
-            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(31, 138, 91, 0.24);
         }
 
         .btn-outline {
-            background: var(--ivory-top);
-            color: var(--sage-forest);
-            border: 1px solid rgba(52, 75, 61, 0.22);
+            background: #FFFFFF;
+            color: var(--forest);
+            border: 1px solid rgba(139, 163, 150, 0.48);
             font-size: 12.5px;
             padding: 11px 14px;
         }
 
         .feedback-ok {
             font-size: 11.5px;
-            font-weight: 700;
-            color: #15803D;
+            font-weight: 600;
+            color: var(--whatsapp);
             display: none;
         }
 
@@ -458,46 +456,65 @@
             display: block;
         }
 
-        /* Campi modulo WhatsApp */
+        /* Form Conferma Rapida */
         .form-stack {
             text-align: left;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-        }
-
-        .form-row-2 {
-            display: grid;
-            grid-template-columns: 82px 1fr;
-            gap: 8px;
+            gap: 6px;
         }
 
         .field-label {
             display: block;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--sage-forest);
-            margin-bottom: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--forest-soft);
         }
 
         .field-input {
             width: 100%;
-            padding: 10px 12px;
-            border-radius: 14px;
-            border: 1px solid rgba(52, 75, 61, 0.22);
-            background: var(--ivory-top);
-            color: var(--sage-forest);
+            padding: 11px 13px;
+            border-radius: 13px;
+            border: 1px solid rgba(139, 163, 150, 0.48);
+            background: #FFFFFF;
+            color: var(--forest);
             font-family: var(--font-sans);
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 13.5px;
+            font-weight: 500;
             outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .field-input:focus {
-            border-color: var(--burgundy);
-            box-shadow: 0 0 0 3px rgba(122, 28, 36, 0.12);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.15);
+        }
+
+        /* Selettore Compatto Partecipanti */
+        .count-pills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .count-pill {
+            padding: 9px 6px;
+            border-radius: 12px;
+            border: 1px solid rgba(139, 163, 150, 0.45);
+            background: #FFFFFF;
+            color: var(--forest);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .count-pill.selected {
+            background: var(--forest);
+            color: #FFFFFF;
+            border-color: var(--forest);
+            box-shadow: 0 4px 10px rgba(22, 43, 34, 0.16);
         }
 
         /* Suggerimento Tap */
@@ -507,10 +524,11 @@
             gap: 6px;
             padding: 7px 14px;
             border-radius: 999px;
-            background: rgba(122, 28, 36, 0.1);
-            color: var(--burgundy);
-            font-size: 12px;
-            font-weight: 700;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--sage-border);
+            color: var(--forest-soft);
+            font-size: 11.5px;
+            font-weight: 600;
             animation: bounceHint 2.2s infinite ease-in-out;
         }
 
@@ -520,12 +538,12 @@
         .story-footer {
             position: relative;
             z-index: 30;
-            padding: 10px 18px 16px;
+            padding: 10px 20px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            background: linear-gradient(180deg, rgba(221, 229, 221, 0) 0%, var(--sage-bottom) 35%);
+            background: linear-gradient(180deg, rgba(250, 248, 245, 0) 0%, rgba(250, 248, 245, 0.96) 40%);
         }
 
         .nav-btn {
@@ -538,16 +556,16 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            border: 1px solid rgba(52, 75, 61, 0.2);
-            background: rgba(255, 255, 255, 0.85);
-            color: var(--sage-forest);
+            border: 1px solid var(--sage-border);
+            background: #FFFFFF;
+            color: var(--forest);
             transition: opacity 0.2s ease, transform 0.15s ease;
         }
 
         .nav-btn.primary {
-            background: var(--sage-forest);
-            color: var(--ivory-top);
-            border-color: var(--sage-forest);
+            background: var(--sage-light);
+            color: var(--forest);
+            border-color: rgba(139, 163, 150, 0.45);
         }
 
         .nav-btn:disabled {
@@ -570,14 +588,14 @@
             height: 7px;
             border-radius: 999px;
             border: none;
-            background: rgba(52, 75, 61, 0.28);
+            background: rgba(22, 43, 34, 0.20);
             cursor: pointer;
             transition: all 0.25s ease;
         }
 
         .dot-btn.active {
             width: 18px;
-            background: var(--burgundy);
+            background: var(--gold);
         }
 
         /* =========================================================
@@ -594,30 +612,14 @@
             }
         }
 
-        @keyframes pulseGlow {
-            0%, 100% {
-                opacity: 0.55;
-                transform: scale(1);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.22);
-            }
-        }
-
-        @keyframes swayLeft {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(-1.8deg); }
-        }
-
-        @keyframes swayRight {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(1.8deg); }
-        }
-
         @keyframes floatCap {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-4px); }
+        }
+
+        @keyframes softPulse {
+            0%, 100% { opacity: 0.55; }
+            50% { opacity: 1; }
         }
 
         @keyframes bounceHint {
@@ -627,15 +629,15 @@
     </style>
 </head>
 <body>
-    <!-- Canvas Coriandoli -->
+    <!-- Canvas Coriandoli Celebrazione -->
     <canvas id="celebration-canvas"></canvas>
 
     <!-- Card Principale -->
     <main id="story-container">
-        <!-- Rete Neurale Animata di Sfondo -->
+        <!-- Rete Neurale Sottile ed Elegante sullo Sfondo -->
         <canvas id="neural-bg-canvas"></canvas>
 
-        <!-- HEADER CON BARRA DI AVANZAMENTO (4 STEP) -->
+        <!-- HEADER CON BARRA STORY (4 STEP) -->
         <header class="story-header">
             <div class="progress-grid">
                 <div class="progress-track"><div id="prog-0" class="progress-fill" style="width: 100%;"></div></div>
@@ -645,8 +647,8 @@
             </div>
             <div class="header-meta">
                 <span class="header-brand">
-                    <span class="pulse-dot"></span>
-                    <span>Laurea Magistrale • Stefano Brusco</span>
+                    <span class="gold-dot"></span>
+                    <span>Invito di Laurea • Stefano Brusco</span>
                 </span>
                 <span id="step-indicator" class="step-badge">1 / 4</span>
             </div>
@@ -656,98 +658,87 @@
         <div class="steps-viewport">
 
             <!-- =====================================================
-                 STEP 1: COPERTINA (CORONA AI & TITOLO AD ALTO CONTRASTO)
+                 STEP 1: COPERTINA ELEGANTE + ALLORO & CIRCUITRY SOTTILE
                  ===================================================== -->
             <section id="step-0" class="story-step active">
+                <div class="anim-1" style="padding-top: 2px;">
+                    <span class="invite-kicker">Annuncio di Laurea</span>
+                </div>
+
+                <!-- Illustrazione Vettoriale (184x184px): Alloro Botanico + Tracciati Dorati AI -->
                 <div class="wreath-wrapper anim-1">
-                    <svg class="wreath-svg" width="255" height="225" viewBox="0 0 260 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Corona d'alloro e circuiti AI">
-                        <!-- Nastro verde salvia di fondo -->
-                        <path d="M84 176C98 164 114 168 130 182C146 168 162 164 176 176C166 190 148 193 130 185C112 193 94 190 84 176Z" fill="#B5C9B7" opacity="0.75"/>
-                        <path d="M96 184L76 205L90 206L107 188" fill="#9BB59E"/>
-                        <path d="M164 184L184 205L170 206L153 188" fill="#9BB59E"/>
+                    <svg class="wreath-svg" width="184" height="184" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Corona d'alloro con dettagli dorati">
+                        <!-- Anello geometrico sottile -->
+                        <circle cx="100" cy="100" r="85" stroke="#C59B27" stroke-width="0.9" stroke-dasharray="3 6" opacity="0.45"/>
 
-                        <!-- Tracciati di circuito dorati (AI & Machine Learning) -->
-                        <g stroke="#C5A059" stroke-width="1.4" stroke-linecap="round">
-                            <path d="M112 184C68 166 46 118 64 56"/>
-                            <path d="M148 184C192 166 214 118 196 56"/>
-                            <path d="M56 122H42L35 114"/>
-                            <path d="M204 122H218L225 114"/>
-                            <path d="M62 84H49L43 77"/>
-                            <path d="M198 84H211L217 77"/>
+                        <!-- Tracciati sinaptici dorati sottili lungo i rami -->
+                        <g stroke="#C59B27" stroke-width="1.2" stroke-linecap="round" opacity="0.65">
+                            <path d="M84 162C47 148 30 108 44 58"/>
+                            <path d="M116 162C153 148 170 108 156 58"/>
+                            <path d="M37 110H24L19 104"/>
+                            <path d="M163 110H176L181 104"/>
+                        </g>
+                        <g fill="#C59B27">
+                            <circle class="synapse-glow" cx="19" cy="104" r="2.4"/>
+                            <circle class="synapse-glow" cx="181" cy="104" r="2.4"/>
+                            <circle cx="44" cy="58" r="2.2"/>
+                            <circle cx="156" cy="58" r="2.2"/>
                         </g>
 
-                        <!-- Nodi sinaptici luminosi -->
-                        <g fill="#C5A059">
-                            <circle class="node-pulse" cx="35" cy="114" r="3"/>
-                            <circle class="node-pulse" cx="225" cy="114" r="3"/>
-                            <circle class="node-pulse" cx="43" cy="77" r="2.8"/>
-                            <circle class="node-pulse" cx="217" cy="77" r="2.8"/>
-                            <circle cx="64" cy="56" r="2.5"/>
-                            <circle cx="196" cy="56" r="2.5"/>
-                        </g>
-
-                        <!-- Ramo Sinistro d'Alloro Geometrico -->
-                        <g class="leaf-sway-left">
-                            <path d="M124 183C80 164 56 114 74 48" stroke="#3E614B" stroke-width="2.2" stroke-linecap="round"/>
-                            <path d="M104 171C86 173 74 166 68 156C81 154 94 159 104 171Z" fill="#5D846A"/>
-                            <path d="M87 151C68 150 58 140 54 128C67 129 80 137 87 151Z" fill="#466B54"/>
-                            <path d="M76 126C57 121 50 109 49 96C62 100 72 110 76 126Z" fill="#6D9479"/>
-                            <path d="M72 99C56 91 52 78 55 65C66 72 72 84 72 99Z" fill="#466B54"/>
-                            <path d="M74 72C63 61 63 48 70 36C77 46 79 59 74 72Z" fill="#7DA389"/>
+                        <!-- Foglie d'Alloro Verde Salvia & Bosco (Sinistra) -->
+                        <g>
+                            <path d="M82 155C65 156 54 149 49 139C61 138 73 143 82 155Z" fill="#7D9B8B"/>
+                            <path d="M66 137C49 135 40 125 37 113C49 115 60 123 66 137Z" fill="#5E806F"/>
+                            <path d="M56 113C39 108 33 96 33 83C45 88 53 98 56 113Z" fill="#7D9B8B"/>
+                            <path d="M53 87C39 79 36 66 39 54C49 61 54 73 53 87Z" fill="#4A6B5B"/>
                             <!-- Foglie interne -->
-                            <path d="M102 169C102 154 110 144 121 139C120 152 113 163 102 169Z" fill="#7DA389"/>
-                            <path d="M86 149C89 134 99 125 111 122C108 135 99 144 86 149Z" fill="#5D846A"/>
-                            <path d="M76 123C82 109 94 102 106 101C101 113 90 121 76 123Z" fill="#466B54"/>
-                            <path d="M73 96C81 84 93 79 105 80C98 91 86 96 73 96Z" fill="#6D9479"/>
+                            <path d="M80 152C81 138 89 129 99 125C97 137 90 147 80 152Z" fill="#9BB3A6"/>
+                            <path d="M65 134C69 120 79 112 90 110C86 122 77 130 65 134Z" fill="#C59B27" opacity="0.82"/>
+                            <path d="M56 110C62 97 73 91 84 91C79 102 69 109 56 110Z" fill="#9BB3A6"/>
                         </g>
 
-                        <!-- Ramo Destro d'Alloro Geometrico -->
-                        <g class="leaf-sway-right">
-                            <path d="M136 183C180 164 204 114 186 48" stroke="#3E614B" stroke-width="2.2" stroke-linecap="round"/>
-                            <path d="M156 171C174 173 186 166 192 156C179 154 166 159 156 171Z" fill="#5D846A"/>
-                            <path d="M173 151C192 150 202 140 206 128C193 129 180 137 173 151Z" fill="#466B54"/>
-                            <path d="M184 126C203 121 210 109 211 96C198 100 188 110 184 126Z" fill="#6D9479"/>
-                            <path d="M188 99C204 91 208 78 205 65C194 72 188 84 188 99Z" fill="#466B54"/>
-                            <path d="M186 72C197 61 197 48 190 36C183 46 181 59 186 72Z" fill="#7DA389"/>
+                        <!-- Foglie d'Alloro Verde Salvia & Bosco (Destra) -->
+                        <g>
+                            <path d="M118 155C135 156 146 149 151 139C139 138 127 143 118 155Z" fill="#7D9B8B"/>
+                            <path d="M134 137C151 135 160 125 163 113C151 115 140 123 134 137Z" fill="#5E806F"/>
+                            <path d="M144 113C161 108 167 96 167 83C155 88 147 98 144 113Z" fill="#7D9B8B"/>
+                            <path d="M147 87C161 79 164 66 161 54C151 61 146 73 147 87Z" fill="#4A6B5B"/>
                             <!-- Foglie interne -->
-                            <path d="M158 169C158 154 150 144 139 139C140 152 147 163 158 169Z" fill="#7DA389"/>
-                            <path d="M174 149C171 134 161 125 149 122C152 135 161 144 174 149Z" fill="#5D846A"/>
-                            <path d="M184 123C178 109 166 102 154 101C159 113 170 121 184 123Z" fill="#466B54"/>
-                            <path d="M187 96C179 84 167 79 155 80C162 91 174 96 187 96Z" fill="#6D9479"/>
+                            <path d="M120 152C119 138 111 129 101 125C103 137 110 147 120 152Z" fill="#9BB3A6"/>
+                            <path d="M135 134C131 120 121 112 110 110C114 122 123 130 135 134Z" fill="#C59B27" opacity="0.82"/>
+                            <path d="M144 110C138 97 127 91 116 91C121 102 131 109 144 110Z" fill="#9BB3A6"/>
                         </g>
 
-                        <!-- Tocco Accademico + Pergamena con Nastro Bordeaux -->
+                        <!-- Nodo Centrale Basso -->
+                        <circle cx="100" cy="162" r="4" fill="#FAF8F5" stroke="#C59B27" stroke-width="1.6"/>
+
+                        <!-- Tocco Accademico & Pergamena con Nastro Bordeaux -->
                         <g class="cap-float">
-                            <!-- Calotta e Losanga Tocco -->
-                            <path d="M106 144V156C106 161 116 165 127 165C138 165 148 161 148 156V144H106Z" fill="#23302B"/>
-                            <polygon points="127,125 162,139 127,152 92,139" fill="#31423B"/>
-                            <polygon points="127,125 162,139 127,146 92,139" fill="#3E524A"/>
+                            <path d="M81 97V109C81 114 89 118 100 118C111 118 119 114 119 109V97H81Z" fill="#162B22"/>
+                            <polygon points="100,77 134,91 100,104 66,91" fill="#233E32" stroke="#C59B27" stroke-width="0.9"/>
                             <!-- Nappina Dorata -->
-                            <circle cx="127" cy="139" r="2.6" fill="#C5A059"/>
-                            <path d="M127 139L102 150L99 165" stroke="#C5A059" stroke-width="2" stroke-linecap="round"/>
-                            <circle cx="99" cy="166" r="2.4" fill="#C5A059"/>
+                            <circle cx="100" cy="91" r="2.4" fill="#C59B27"/>
+                            <path d="M100 91L76 102L73 116" stroke="#C59B27" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="73" cy="117" r="2.3" fill="#C59B27"/>
 
-                            <!-- Pergamena di Laurea -->
-                            <g transform="rotate(-24 146 173)">
-                                <rect x="122" y="165" width="48" height="15" rx="7" fill="#F7F4EC" stroke="#D4CBB8" stroke-width="1.2"/>
-                                <ellipse cx="123" cy="172.5" rx="3.5" ry="7.2" fill="#E3DAC7" stroke="#C7BCA6" stroke-width="1"/>
-                                <!-- Nastro Bordeaux -->
-                                <rect x="142" y="164.5" width="7" height="16" rx="1.5" fill="#7A1C24"/>
-                                <path d="M145 180L139 189L144 187L146 180Z" fill="#7A1C24"/>
-                                <path d="M146 180L152 189L147 187L145 180Z" fill="#5C1219"/>
+                            <!-- Pergamena con Nastro Bordeaux -->
+                            <g transform="rotate(-14 103 134)">
+                                <rect x="81" y="127" width="44" height="13" rx="6.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+                                <ellipse cx="82" cy="133.5" rx="3" ry="6.2" fill="#E2E8F0"/>
+                                <rect x="99" y="126.5" width="7" height="14" rx="1.5" fill="#8B2635"/>
                             </g>
                         </g>
                     </svg>
                 </div>
 
-                <!-- Box Titolo ad Altissimo Contrasto -->
-                <div class="title-card-box anim-2">
-                    <h1 class="graduate-name">Stefano</h1>
+                <!-- Card Titolo & Specializzazione -->
+                <div class="hero-card anim-2">
+                    <h1 class="graduate-name">Stefano Brusco</h1>
                     <p class="degree-title">
                         Dottore Magistrale<br>in Ingegneria Informatica
                     </p>
-                    <div class="ai-badge">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7A1C24" stroke-width="2.2">
+                    <div class="ai-spec-pill">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9E7816" stroke-width="2">
                             <circle cx="12" cy="12" r="3"/>
                             <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
                         </svg>
@@ -755,176 +746,164 @@
                     </div>
                 </div>
 
-                <div class="anim-3" style="padding-top: 6px;">
+                <div class="anim-3" style="padding-top: 4px;">
                     <span class="tap-pill">
-                        <span>Tocca per aprire l'invito</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
-                        </svg>
+                        <span>Tocca per scoprire i dettagli →</span>
                     </span>
                 </div>
             </section>
 
             <!-- =====================================================
-                 STEP 2: LA PROCLAMAZIONE (UNICAL - AULA MAGNA)
+                 STEP 2: LA PROCLAMAZIONE (MARTEDÌ 15 DICEMBRE)
                  ===================================================== -->
             <section id="step-1" class="story-step">
                 <div class="step-center-stack">
                     <div class="anim-1">
-                        <span class="pill-label sage">Cerimonia Accademica</span>
+                        <span class="step-eyebrow">1° Momento</span>
                         <h2 class="section-heading">La Proclamazione</h2>
                         <p class="section-subtitle">Sei invitato alla mia proclamazione di Laurea</p>
                     </div>
 
-                    <div class="info-card anim-2">
+                    <div class="event-card anim-2">
                         <div class="info-block">
-                            <p class="info-kicker">Data e Orario</p>
-                            <p class="info-main">Lunedì 15 Dicembre</p>
+                            <p class="info-kicker">Quando</p>
+                            <p class="info-main">Martedì 15 Dicembre</p>
                             <p class="info-time">Ore 14:30</p>
                         </div>
 
                         <div class="info-block no-border">
-                            <p class="info-kicker">Luogo</p>
+                            <p class="info-kicker">Dove</p>
                             <p class="info-place">Università della Calabria</p>
                             <p class="info-subplace">Aula Magna</p>
                         </div>
 
-                        <div class="btn-group" data-no-tap="true">
-                            <a href="https://maps.app.goo.gl/bTdYoFhT9MUQuetW7" target="_blank" rel="noopener noreferrer" class="btn btn-forest">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C5A059" stroke-width="2.2">
+                        <div class="btn-group">
+                            <a href="https://maps.app.goo.gl/bTdYoFhT9MUQuetW7" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="btn btn-primary">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
                                 </svg>
                                 <span>Apri su Google Maps</span>
                             </a>
 
-                            <button type="button" onclick="downloadCalendarICS('proclamazione')" class="btn btn-outline">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A1C24" stroke-width="2.2">
+                            <button type="button" onclick="event.stopPropagation(); downloadCalendarICS('proclamazione')" class="btn btn-outline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9E7816" stroke-width="2.2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
                                 </svg>
-                                <span>Aggiungi al Calendario (.ics)</span>
+                                <span>Salva nel Calendario (.ics)</span>
                             </button>
-                            <p id="ics-feedback-1" class="feedback-ok">✓ Evento scaricato! Aprirlo per salvarlo in agenda.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="anim-3">
-                    <span class="tap-pill" style="background: rgba(52, 75, 61, 0.1); color: var(--sage-forest);">
-                        <span>Tocca per i festeggiamenti</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
-                        </svg>
-                    </span>
-                </div>
-            </section>
-
-            <!-- =====================================================
-                 STEP 3: I FESTEGGIAMENTI (LANTERNA ROSSA)
-                 ===================================================== -->
-            <section id="step-2" class="story-step">
-                <div class="step-center-stack">
-                    <div class="anim-1">
-                        <span class="pill-label">Brindisi &amp; Cena</span>
-                        <h2 class="section-heading">I Festeggiamenti</h2>
-                        <p class="section-subtitle">Proseguiremo poi i festeggiamenti insieme</p>
-                    </div>
-
-                    <div class="info-card anim-2">
-                        <div class="info-block">
-                            <p class="info-kicker">Appuntamento Serale</p>
-                            <p class="info-main">Dalle ore 21:00</p>
-                            <p class="info-subplace">Lunedì 15 Dicembre</p>
-                        </div>
-
-                        <div class="info-block no-border">
-                            <p class="info-kicker">Location</p>
-                            <p class="info-place" style="font-size: 21px; color: var(--burgundy);">Lanterna Rossa</p>
-                        </div>
-
-                        <div class="btn-group" data-no-tap="true">
-                            <a href="https://share.google/hSCOWSo6hGWgBSyw2" target="_blank" rel="noopener noreferrer" class="btn btn-burgundy">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E5CFA2" stroke-width="2.2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
-                                </svg>
-                                <span>Apri su Google Maps</span>
-                            </a>
-
-                            <button type="button" onclick="downloadCalendarICS('completo')" class="btn btn-outline">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E2D24" stroke-width="2.2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
-                                </svg>
-                                <span>Salva Giornata Intera (.ics)</span>
-                            </button>
-                            <p id="ics-feedback-2" class="feedback-ok">✓ Entrambi gli appuntamenti scaricati!</p>
+                            <p id="ics-feedback-1" class="feedback-ok">✓ File .ics scaricato! Aprirlo per aggiungerlo al calendario.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="anim-3">
                     <span class="tap-pill">
-                        <span>Tocca per confermare su WhatsApp</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
-                        </svg>
+                        <span>Tocca per i festeggiamenti →</span>
                     </span>
                 </div>
             </section>
 
             <!-- =====================================================
-                 STEP 4: CONFERMA SU WHATSAPP
+                 STEP 3: I FESTEGGIAMENTI (MARTEDÌ 15 DICEMBRE)
                  ===================================================== -->
-            <section id="step-3" class="story-step">
-                <div class="step-center-stack" data-no-tap="true">
+            <section id="step-2" class="story-step">
+                <div class="step-center-stack">
                     <div class="anim-1">
-                        <span class="pill-label">RSVP • Risposta Rapida</span>
-                        <h2 class="section-heading">Ti aspetto!</h2>
-                        <p class="section-subtitle">È gradita conferma su WhatsApp</p>
+                        <span class="step-eyebrow">2° Momento</span>
+                        <h2 class="section-heading">I Festeggiamenti</h2>
+                        <p class="section-subtitle">Proseguiremo poi i festeggiamenti per celebrare insieme questo traguardo</p>
                     </div>
 
-                    <div class="info-card anim-2">
-                        <div class="form-stack">
-                            <div>
-                                <label for="wa-guest-name" class="field-label">Il tuo nome (opzionale)</label>
-                                <input type="text" id="wa-guest-name" class="field-input" placeholder="Es. Marco Rossi">
-                            </div>
+                    <div class="event-card anim-2">
+                        <div class="info-block">
+                            <p class="info-kicker">Quando</p>
+                            <p class="info-main">Martedì 15 Dicembre</p>
+                            <p class="info-time">Dalle ore 21:00</p>
+                        </div>
 
-                            <div class="form-row-2">
-                                <div>
-                                    <label for="wa-guest-count" class="field-label">Persone</label>
-                                    <input type="number" id="wa-guest-count" class="field-input" min="1" max="15" value="1" style="text-align: center;">
-                                </div>
-                                <div>
-                                    <label for="wa-guest-note" class="field-label">Note / Allergie (opzionale)</label>
-                                    <input type="text" id="wa-guest-note" class="field-input" placeholder="Es. Solo sera / Intolleranze">
-                                </div>
+                        <div class="info-block no-border">
+                            <p class="info-kicker">Dove</p>
+                            <p class="info-place" style="font-size: 21px;">Lanterna Rossa</p>
+                        </div>
+
+                        <div class="btn-group">
+                            <a href="https://share.google/hSCOWSo6hGWgBSyw2" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="btn btn-primary">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                                </svg>
+                                <span>Apri su Google Maps</span>
+                            </a>
+
+                            <button type="button" onclick="event.stopPropagation(); downloadCalendarICS('festa')" class="btn btn-outline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9E7816" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                                </svg>
+                                <span>Salva Festa nel Calendario (.ics)</span>
+                            </button>
+                            <p id="ics-feedback-2" class="feedback-ok">✓ Festa salvata! File .ics scaricato.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="anim-3">
+                    <span class="tap-pill">
+                        <span>Tocca per confermare presenza →</span>
+                    </span>
+                </div>
+            </section>
+
+            <!-- =====================================================
+                 STEP 4: CONFERMA PRESENZA SU WHATSAPP
+                 ===================================================== -->
+            <section id="step-3" class="story-step">
+                <div class="step-center-stack" onclick="event.stopPropagation()">
+                    <div class="anim-1">
+                        <span class="step-eyebrow">Conferma</span>
+                        <h2 class="section-heading">Ti aspetto!</h2>
+                        <p class="section-subtitle">È gradita conferma per organizzare al meglio la serata.</p>
+                    </div>
+
+                    <div class="event-card anim-2">
+                        <div class="form-stack">
+                            <label for="guestName" class="field-label">Il tuo nome (opzionale)</label>
+                            <input type="text" id="guestName" class="field-input" placeholder="Es. Veronica" onclick="event.stopPropagation()">
+                        </div>
+
+                        <div class="form-stack">
+                            <span class="field-label">Numero di persone</span>
+                            <div class="count-pills" id="people-selector">
+                                <button type="button" class="count-pill selected" data-count="1" onclick="event.stopPropagation(); selectPeopleCount('1')">1</button>
+                                <button type="button" class="count-pill" data-count="2" onclick="event.stopPropagation(); selectPeopleCount('2')">2</button>
+                                <button type="button" class="count-pill" data-count="3" onclick="event.stopPropagation(); selectPeopleCount('3')">3</button>
+                                <button type="button" class="count-pill" data-count="4+" onclick="event.stopPropagation(); selectPeopleCount('4+')">4+</button>
                             </div>
                         </div>
 
                         <div class="btn-group">
-                            <button type="button" onclick="sendWhatsAppReply(true)" class="btn btn-whatsapp">
+                            <button type="button" onclick="event.stopPropagation(); sendWhatsAppReply(true)" class="btn btn-whatsapp">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
                                 </svg>
-                                <span>Ci sarò! 🎉 Conferma su WhatsApp</span>
+                                <span>Conferma su WhatsApp</span>
                             </button>
 
-                            <button type="button" onclick="sendWhatsAppReply(false)" class="btn btn-outline">
-                                <span>Purtroppo non riesco • Avvisa su WhatsApp</span>
+                            <button type="button" onclick="event.stopPropagation(); sendWhatsAppReply(false)" class="btn btn-outline">
+                                <span>Purtroppo non riesco</span>
                             </button>
                         </div>
 
-                        <p id="wa-feedback-msg" class="feedback-ok">✓ Apertura di WhatsApp in corso con il tuo messaggio pronto!</p>
+                        <p id="wa-feedback-msg" class="feedback-ok">✓ Apertura di WhatsApp con il messaggio pronto...</p>
                     </div>
                 </div>
             </section>
 
         </div>
 
-        <!-- BARRA DI CONTROLLO INFERIORE -->
-        <footer class="story-footer" data-no-tap="true">
-            <button type="button" id="btn-prev" onclick="prevStep()" disabled class="nav-btn">
+        <!-- BARRA DI NAVIGAZIONE INFERIORE -->
+        <footer class="story-footer" onclick="event.stopPropagation()">
+            <button type="button" id="btn-prev" onclick="event.stopPropagation(); prevStep()" disabled class="nav-btn">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
                 </svg>
@@ -932,14 +911,14 @@
             </button>
 
             <div class="dots-group">
-                <button type="button" onclick="goToStep(0)" id="dot-0" class="dot-btn active" aria-label="Step 1"></button>
-                <button type="button" onclick="goToStep(1)" id="dot-1" class="dot-btn" aria-label="Step 2"></button>
-                <button type="button" onclick="goToStep(2)" id="dot-2" class="dot-btn" aria-label="Step 3"></button>
-                <button type="button" onclick="goToStep(3)" id="dot-3" class="dot-btn" aria-label="Step 4"></button>
+                <button type="button" onclick="event.stopPropagation(); goToStep(0)" id="dot-0" class="dot-btn active" aria-label="Step 1"></button>
+                <button type="button" onclick="event.stopPropagation(); goToStep(1)" id="dot-1" class="dot-btn" aria-label="Step 2"></button>
+                <button type="button" onclick="event.stopPropagation(); goToStep(2)" id="dot-2" class="dot-btn" aria-label="Step 3"></button>
+                <button type="button" onclick="event.stopPropagation(); goToStep(3)" id="dot-3" class="dot-btn" aria-label="Step 4"></button>
             </div>
 
-            <button type="button" id="btn-next" onclick="nextStep()" class="nav-btn primary">
-                <span id="btn-next-label">Apri</span>
+            <button type="button" id="btn-next" onclick="event.stopPropagation(); nextStep()" class="nav-btn primary">
+                <span id="btn-next-label">Avanti</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
                 </svg>
@@ -953,6 +932,7 @@
     <script>
         const TOTAL_STEPS = 4;
         let currentStep = 0;
+        let selectedPeople = '1';
 
         function updateStoryUI() {
             for (let i = 0; i < TOTAL_STEPS; i++) {
@@ -991,7 +971,7 @@
             if (btnPrev) btnPrev.disabled = currentStep === 0;
             if (btnNext && btnNextLabel) {
                 btnNext.disabled = currentStep === TOTAL_STEPS - 1;
-                btnNextLabel.textContent = currentStep === 0 ? 'Apri' : (currentStep === TOTAL_STEPS - 1 ? 'Fine' : 'Avanti');
+                btnNextLabel.textContent = currentStep === TOTAL_STEPS - 1 ? 'Fine' : 'Avanti';
             }
         }
 
@@ -1016,17 +996,25 @@
             }
         }
 
+        function selectPeopleCount(count) {
+            selectedPeople = count;
+            const pills = document.querySelectorAll('#people-selector .count-pill');
+            pills.forEach(function (pill) {
+                pill.classList.toggle('selected', pill.getAttribute('data-count') === count);
+            });
+        }
+
         function setupTapNavigation() {
             const container = document.getElementById('story-container');
             if (!container) return;
 
             container.addEventListener('click', function (e) {
-                if (e.target && e.target.closest('button, a, input, label, [data-no-tap="true"]')) {
+                if (e.target && e.target.closest('button, a, input, label')) {
                     return;
                 }
                 const rect = container.getBoundingClientRect();
                 const clickX = e.clientX - rect.left;
-                if (clickX < rect.width * 0.24 && currentStep > 0) {
+                if (clickX < rect.width * 0.28 && currentStep > 0) {
                     prevStep();
                 } else if (currentStep < TOTAL_STEPS - 1) {
                     nextStep();
@@ -1034,7 +1022,9 @@
             });
 
             document.addEventListener('keydown', function (e) {
-                if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+                if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+                    return;
+                }
                 if (e.key === 'ArrowRight' || e.key === ' ') {
                     e.preventDefault();
                     nextStep();
@@ -1046,113 +1036,128 @@
         }
 
         function sendWhatsAppReply(isAttending) {
-            const nameInput = document.getElementById('wa-guest-name');
-            const countInput = document.getElementById('wa-guest-count');
-            const noteInput = document.getElementById('wa-guest-note');
+            const nameInput = document.getElementById('guestName');
             const feedbackEl = document.getElementById('wa-feedback-msg');
-
             const guestName = nameInput ? nameInput.value.trim() : '';
-            const peopleCount = countInput ? Math.max(1, parseInt(countInput.value, 10) || 1) : 1;
-            const guestNote = noteInput ? noteInput.value.trim() : '';
+
+            // Emoji costruite tramite codePoint Unicode per evitare corruzione caratteri su GitHub/WhatsApp
+            const gradCap = String.fromCodePoint(0x1F393);
+            const sparkles = String.fromCodePoint(0x2728);
 
             let message = '';
             if (isAttending) {
-                message = 'Ciao Stefano! 🎓 Confermo con piacere la mia presenza alla tua Laurea Magistrale lunedì 15 Dicembre! 🎉';
-                if (guestName) message += '\n👤 Nome: ' + guestName;
-                message += '\n👥 Persone: ' + peopleCount;
-                if (guestNote) message += '\n📝 Note: ' + guestNote;
+                message = 'Ciao Stefano! ' + gradCap + ' Confermo con piacere la mia presenza alla tua Laurea Magistrale martedì 15 Dicembre! ' + sparkles;
+                message += '\nPartecipanti: ' + selectedPeople;
+                if (guestName) {
+                    message += '\n— ' + guestName;
+                }
                 triggerCelebrationParticles();
             } else {
-                message = 'Ciao Stefano! 🎓 Grazie mille per l\'invito alla tua Laurea Magistrale del 15 Dicembre, purtroppo non riesco ad esserci. Tantissimi auguri Dottore! 🥂';
-                if (guestName) message += '\n👤 Nome: ' + guestName;
-                if (guestNote) message += '\n📝 Note: ' + guestNote;
+                message = 'Ciao Stefano! Purtroppo martedì 15 Dicembre non riuscirò a essere presente, ma ti faccio tantissimi auguri per la tua Laurea Magistrale! ' + gradCap;
+                if (guestName) {
+                    message += '\n— ' + guestName;
+                }
             }
 
-            if (feedbackEl) feedbackEl.classList.add('show');
-            window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+            if (feedbackEl) {
+                feedbackEl.classList.add('show');
+            }
+
+            const waUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(message);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
         }
 
-        function downloadCalendarICS(mode) {
-            const year = new Date().getFullYear();
-            const events = [
-                'BEGIN:VEVENT',
-                'DTSTART:' + year + '1215T143000',
-                'DTEND:' + year + '1215T163000',
-                'SUMMARY:Proclamazione Laurea Stefano Brusco - Ing. Informatica (AI & ML)',
-                'DESCRIPTION:Proclamazione di Laurea Magistrale in Ingegneria Informatica presso Università della Calabria - Aula Magna. Mappa: https://maps.app.goo.gl/bTdYoFhT9MUQuetW7',
-                'LOCATION:Università della Calabria - Aula Magna',
-                'END:VEVENT'
-            ];
+        function downloadCalendarICS(type) {
+            let eventBlock = [];
+            let filename = '';
+            let feedbackId = '';
 
-            if (mode === 'completo') {
-                events.push(
+            if (type === 'proclamazione') {
+                eventBlock = [
                     'BEGIN:VEVENT',
-                    'DTSTART:' + year + '1215T210000',
-                    'DTEND:' + year + '1216T010000',
-                    'SUMMARY:Festeggiamenti Laurea Stefano Brusco - Lanterna Rossa',
-                    'DESCRIPTION:Cena e festeggiamenti per la laurea magistrale di Stefano Brusco presso Lanterna Rossa. Mappa: https://share.google/hSCOWSo6hGWgBSyw2',
+                    'DTSTART:20261215T143000',
+                    'DTEND:20261215T163000',
+                    'SUMMARY:Proclamazione Laurea Stefano Brusco - Ing. Informatica (AI & ML)',
+                    'DESCRIPTION:Proclamazione di Laurea Magistrale in Ingegneria Informatica presso Università della Calabria - Aula Magna. Mappa: https://maps.app.goo.gl/bTdYoFhT9MUQuetW7',
+                    'LOCATION:Università della Calabria - Aula Magna',
+                    'END:VEVENT'
+                ];
+                filename = 'Proclamazione_Laurea_Stefano_15_Dicembre.ics';
+                feedbackId = 'ics-feedback-1';
+            } else {
+                eventBlock = [
+                    'BEGIN:VEVENT',
+                    'DTSTART:20261215T210000',
+                    'DTEND:20261215T235900',
+                    'SUMMARY:Festa di Laurea Stefano Brusco - Lanterna Rossa',
+                    'DESCRIPTION:Festeggiamenti per la Laurea Magistrale di Stefano Brusco presso Lanterna Rossa. Mappa: https://share.google/hSCOWSo6hGWgBSyw2',
                     'LOCATION:Lanterna Rossa',
                     'END:VEVENT'
-                );
+                ];
+                filename = 'Festa_Laurea_Stefano_15_Dicembre.ics';
+                feedbackId = 'ics-feedback-2';
             }
 
             const icsContent = [
                 'BEGIN:VCALENDAR',
                 'VERSION:2.0',
-                'PRODID:-//Invito Laurea Stefano Brusco//IT',
+                'PRODID:-//Invito Laurea - Stefano Brusco//IT',
                 'CALSCALE:GREGORIAN',
-                ...events,
+                ...eventBlock,
                 'END:VCALENDAR'
             ].join('\r\n');
 
             const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
             const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = mode === 'completo' ? 'Laurea_Stefano_Brusco_15_Dicembre.ics' : 'Proclamazione_Stefano_Brusco_UNICAL.ics';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
             URL.revokeObjectURL(url);
 
-            const fb = document.getElementById(mode === 'proclamazione' ? 'ics-feedback-1' : 'ics-feedback-2');
+            const fb = document.getElementById(feedbackId);
             if (fb) fb.classList.add('show');
         }
 
         function initNeuralBackground() {
             const canvas = document.getElementById('neural-bg-canvas');
-            if (!canvas) return;
+            const container = document.getElementById('story-container');
+            if (!canvas || !container) return;
             const ctx = canvas.getContext('2d');
             if (!ctx) return;
 
-            let w = 0, h = 0, nodes = [];
+            let w = 0;
+            let h = 0;
+            let nodes = [];
 
             function resize() {
-                const rect = canvas.getBoundingClientRect();
-                w = canvas.width = rect.width || 430;
-                h = canvas.height = rect.height || 380;
-                const count = Math.min(24, Math.floor((w * h) / 7000));
+                const rect = container.getBoundingClientRect();
+                w = canvas.width = rect.width || 440;
+                h = canvas.height = rect.height || 800;
+                const count = Math.min(26, Math.max(16, Math.floor((w * h) / 14000)));
                 nodes = [];
                 for (let i = 0; i < count; i++) {
                     nodes.push({
                         x: Math.random() * w,
                         y: Math.random() * h,
-                        vx: (Math.random() - 0.5) * 0.35,
-                        vy: (Math.random() - 0.5) * 0.35,
-                        r: Math.random() * 1.6 + 1.2,
-                        phase: Math.random() * Math.PI * 2,
-                        gold: Math.random() > 0.4
+                        vx: (Math.random() - 0.5) * 0.32,
+                        vy: (Math.random() - 0.5) * 0.32,
+                        r: Math.random() * 1.5 + 1.2,
+                        isGold: i % 3 === 0
                     });
                 }
             }
 
             function draw() {
                 ctx.clearRect(0, 0, w, h);
+
                 for (let i = 0; i < nodes.length; i++) {
                     const n = nodes[i];
                     n.x += n.vx;
                     n.y += n.vy;
-                    n.phase += 0.025;
+
                     if (n.x < 0 || n.x > w) n.vx *= -1;
                     if (n.y < 0 || n.y > h) n.vy *= -1;
 
@@ -1161,23 +1166,23 @@
                         const dx = n.x - n2.x;
                         const dy = n.y - n2.y;
                         const dist = Math.sqrt(dx * dx + dy * dy);
-                        if (dist < 100) {
-                            const alpha = (1 - dist / 100) * 0.2;
+                        if (dist < 110) {
+                            const alpha = (1 - dist / 110) * 0.16;
                             ctx.beginPath();
-                            ctx.strokeStyle = n.gold ? 'rgba(197, 160, 89,' + alpha + ')' : 'rgba(52, 75, 61,' + alpha + ')';
-                            ctx.lineWidth = 0.9;
+                            ctx.strokeStyle = 'rgba(139, 163, 150,' + alpha + ')';
+                            ctx.lineWidth = 0.8;
                             ctx.moveTo(n.x, n.y);
                             ctx.lineTo(n2.x, n2.y);
                             ctx.stroke();
                         }
                     }
 
-                    const pulse = (Math.sin(n.phase) + 1) * 0.5;
                     ctx.beginPath();
-                    ctx.arc(n.x, n.y, n.r + pulse * 0.5, 0, Math.PI * 2);
-                    ctx.fillStyle = n.gold ? 'rgba(197, 160, 89,' + (0.3 + pulse * 0.25) + ')' : 'rgba(52, 75, 61,' + (0.24 + pulse * 0.2) + ')';
+                    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                    ctx.fillStyle = n.isGold ? 'rgba(197, 155, 39, 0.38)' : 'rgba(139, 163, 150, 0.42)';
                     ctx.fill();
                 }
+
                 requestAnimationFrame(draw);
             }
 
@@ -1195,19 +1200,19 @@
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
 
-            const colors = ['#7A1C24', '#C5A059', '#1E2D24', '#E5CFA2', '#A32631'];
+            const colors = ['#C59B27', '#8BA396', '#8B2635', '#162B22', '#E5C158'];
             const particles = [];
 
-            for (let i = 0; i < 80; i++) {
+            for (let i = 0; i < 85; i++) {
                 particles.push({
-                    x: canvas.width / 2 + (Math.random() - 0.5) * 120,
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 140,
                     y: canvas.height * 0.65,
                     vx: (Math.random() - 0.5) * 12,
                     vy: -(Math.random() * 11 + 5),
                     size: Math.random() * 6 + 4,
                     color: colors[Math.floor(Math.random() * colors.length)],
                     angle: Math.random() * 360,
-                    spin: (Math.random() - 0.5) * 12,
+                    spin: (Math.random() - 0.5) * 14,
                     alpha: 1
                 });
             }
@@ -1215,6 +1220,7 @@
             function render() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 let alive = false;
+
                 for (const p of particles) {
                     p.x += p.vx;
                     p.y += p.vy;
@@ -1222,6 +1228,7 @@
                     p.vx *= 0.985;
                     p.angle += p.spin;
                     p.alpha -= 0.012;
+
                     if (p.alpha > 0) {
                         alive = true;
                         ctx.save();
@@ -1233,8 +1240,12 @@
                         ctx.restore();
                     }
                 }
-                if (alive) requestAnimationFrame(render);
-                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                if (alive) {
+                    requestAnimationFrame(render);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
             }
 
             render();
